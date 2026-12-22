@@ -7,8 +7,8 @@ We have the land, space, and resources to grow our own food and provide for ours
 ## How it works
 
 1. Select **Post an offer** and complete the short form, describing what you have, what you would like in return, and your town or area so that people nearby can find you.
-2. Browse the available trades, and search by location to find people offering food, goods, or skills near you.
-3. Use the category filters to narrow the listings to the kind of item or service you are looking for.
+2. Find a trade near you: choose your **country** (Nigeria, Ghana, Kenya, South Africa, Cameroon, Uganda, Tanzania, Ethiopia, Senegal, Ivory Coast, Zambia, Zimbabwe, Rwanda, Egypt, Morocco, USA, UK, Canada, or Other), then your **state or region**, then type your **city or area**.
+3. Narrow it down further with **What are you looking for?** (food, clothes, tools, skills, and more) or type a word in **Search by word**. All filters work together, popular places like Lagos, Accra, Nairobi, Johannesburg, Houston, and London are one tap away, and **Clear all filters** starts again. The page shows how many trades were found.
 4. Like a post? Tap **I want to trade** on it. That opens a short private form, like sending a message on Facebook Marketplace: your name, your town, the post you are answering, what you will give in return, and your phone or WhatsApp. The person in charge connects you and the poster.
 5. Agree on the details in advance, then meet during the day in a busy public place, bring a friend, and complete the trade.
 

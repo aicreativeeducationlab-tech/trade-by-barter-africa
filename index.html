@@ -34,8 +34,19 @@
   input,select{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:12px;
     background:var(--surface);color:var(--ink);font-size:1rem}
   label{font-weight:600;font-size:.9rem;display:block;margin-bottom:.3rem}
-  .filters{display:grid;gap:.75rem;margin-top:1.5rem}
-  @media(min-width:640px){.filters{grid-template-columns:1fr 240px}}
+  .search-panel{background:linear-gradient(135deg,#14532d,#1d6b3a 55%,#c2511f);color:#fffdf6;border-radius:20px;padding:1.2rem;margin-top:1.2rem;box-shadow:0 10px 28px rgba(20,83,45,.25)}
+  .search-panel h3{margin:.1rem 0 .3rem;font-size:1.35rem}
+  .search-panel p{margin:.2rem 0 1rem;color:#fdf6e3}
+  .filters{display:grid;gap:.8rem}
+  @media(min-width:720px){.filters{grid-template-columns:repeat(3,1fr)}.filters .wide{grid-column:span 2}}
+  .search-panel label{color:#fffdf6}
+  .search-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1rem}
+  .clear-btn{background:#fdf6e3;color:#14532d}
+  .results{font-weight:800;color:#fdf6e3}
+  .quick{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+  .quick span{font-weight:700;align-self:center}
+  .quick button{border:1px solid rgba(255,253,246,.7);background:rgba(255,253,246,.14);color:#fffdf6;border-radius:999px;padding:.4rem .8rem;font-weight:700;cursor:pointer}
+  .quick button:hover{background:#fdf6e3;color:#14532d}
   .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
   .chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;
     padding:.45rem .9rem;font-weight:600;cursor:pointer;font-size:.9rem;color:var(--ink)}
@@ -111,20 +122,44 @@
 
   <section id="board" aria-label="Browse available trades">
     <h2>Browse available trades</h2>
-    <p class="lede">Search by location to find people offering food, goods, or skills near you, or browse by category to see what is available in your community.</p>
-    <div class="filters">
-      <div><label for="search">Search by location or keyword</label>
-        <input id="search" type="search" placeholder="Search by town, area, country, or item, for example mango, eggs, or clothing" /></div>
-      <div><label for="location">Filter by location</label>
-        <select id="location"><option>All places</option></select></div>
+    <p class="lede">Find food, goods, and skills near you. Start with your country, then narrow it down to your state, region, city, or area.</p>
+    <div class="search-panel" aria-label="Search trades">
+      <h3>Find a trade near you</h3>
+      <p>Choose where you are, choose what you need, or type a word. You can use one filter or combine them all.</p>
+      <div class="filters">
+        <div><label for="country">Country</label>
+          <select id="country"></select></div>
+        <div><label for="region">State or region</label>
+          <select id="region"><option value="">All states and regions</option></select></div>
+        <div><label for="city">City or area</label>
+          <input id="city" type="search" placeholder="City or area, for example Ikeja, Accra, Nairobi" list="citySuggestions" />
+          <datalist id="citySuggestions"></datalist></div>
+        <div><label for="category">What are you looking for?</label>
+          <select id="category"></select></div>
+        <div class="wide"><label for="search">Search by word</label>
+          <input id="search" type="search" placeholder="Search food, clothes, tools, skills..." /></div>
+      </div>
+      <div class="quick" aria-label="Popular places">
+        <span>Popular places:</span>
+        <button type="button" data-place="Nigeria|Lagos|">Lagos, Nigeria</button>
+        <button type="button" data-place="Ghana|Greater Accra|Accra">Accra, Ghana</button>
+        <button type="button" data-place="Kenya|Nairobi|Nairobi">Nairobi, Kenya</button>
+        <button type="button" data-place="South Africa|Gauteng|Johannesburg">Johannesburg, South Africa</button>
+        <button type="button" data-place="USA|Texas|Houston">Houston, USA</button>
+        <button type="button" data-place="UK|England|London">London, UK</button>
+      </div>
+      <div class="search-actions">
+        <button type="button" class="btn clear-btn" id="clearFilters">Clear all filters</button>
+        <span class="results" id="resultsCount" role="status"></span>
+      </div>
     </div>
-    <p class="meta">Select a category below to see related offers.</p>
+    <p class="meta">Or tap a category below to browse.</p>
     <div class="chips" id="chips" role="group" aria-label="Filter offers by category"></div>
     <div class="card" style="margin-top:1rem"><strong>Like a post? Tap “I want to trade” on it.</strong>
       <p class="meta">That opens a short private form, like sending a message on Facebook Marketplace. Write your name, your town, the post you are answering, what you will give in return, and your phone or WhatsApp. The person in charge will connect you and the poster. There are no public comments under posts on this free page, because public comments need a database. Private answers keep phone numbers safe. Only share your number after you both agree to trade, meet in the day in a public place, and bring a friend.</p></div>
     <p class="notice" id="sheetNotice" role="status"></p>
     <div class="grid" id="listings"></div>
-    <p class="meta" id="empty" hidden>No trades match your search yet. Try a different location or keyword, or be the first person in your area to post an offer.</p>
+    <p class="meta" id="empty" hidden>No trades match those filters yet. Try clearing a filter, choose a nearby city, or be the first person in your area to post an offer.</p>
   </section>
 
   <section aria-label="Community">
@@ -183,16 +218,55 @@ const CONFIG = {
 
 const CATEGORIES = ["Cooked food", "Fruit & vegetables", "Grains & staples", "Seeds & seedlings", "Eggs", "Livestock & poultry", "Fish", "Clothes & shoes", "Household goods", "Furniture", "Tools & farm tools", "Books & school", "Electronics", "Hair & beauty", "Tailoring", "Repairs", "Transport", "Tutoring", "Farming, cleaning & building help", "Crafts & homemade soap", "Firewood & charcoal", "Other"];
 
+const COUNTRIES = ["Nigeria","Ghana","Kenya","South Africa","Cameroon","Uganda","Tanzania","Ethiopia","Senegal","Ivory Coast","Zambia","Zimbabwe","Rwanda","Egypt","Morocco","USA","UK","Canada","Other"];
+const REGIONS = {
+  "Nigeria":["Lagos","Abuja FCT","Rivers","Kano","Oyo","Enugu","Kaduna","Delta","Anambra","Plateau","Other state"],
+  "Ghana":["Greater Accra","Ashanti","Western","Eastern","Central","Northern","Volta","Other region"],
+  "Kenya":["Nairobi","Mombasa","Kisumu","Nakuru","Kiambu","Other county"],
+  "South Africa":["Gauteng","Western Cape","KwaZulu-Natal","Eastern Cape","Limpopo","Other province"],
+  "Cameroon":["Littoral","Centre","West","South West","North West","Other region"],
+  "Uganda":["Central","Eastern","Northern","Western"],
+  "Tanzania":["Dar es Salaam","Arusha","Mwanza","Dodoma","Other region"],
+  "Ethiopia":["Addis Ababa","Oromia","Amhara","Tigray","Other region"],
+  "Senegal":["Dakar","Thiès","Saint-Louis","Other region"],
+  "Ivory Coast":["Abidjan","Yamoussoukro","Bouaké","Other region"],
+  "Zambia":["Lusaka","Copperbelt","Southern","Other province"],
+  "Zimbabwe":["Harare","Bulawayo","Manicaland","Other province"],
+  "Rwanda":["Kigali","Eastern","Northern","Southern","Western"],
+  "Egypt":["Cairo","Giza","Alexandria","Other governorate"],
+  "Morocco":["Casablanca-Settat","Rabat-Salé-Kénitra","Marrakech-Safi","Other region"],
+  "USA":["Texas","California","New York","Georgia","Florida","Illinois","Other state"],
+  "UK":["England","Scotland","Wales","Northern Ireland"],
+  "Canada":["Ontario","Quebec","British Columbia","Alberta","Other province"],
+  "Other":["Other state or region"]
+};
+
 /* Example listings only; these are not real people. */
 const EXAMPLES = [
   {ownerName:"Example: Amina",haveItem:"Fresh fruit bowls, mango, pineapple and orange",category:"Fruit & vegetables",
-   quantity:"6 bowls",wantItem:"A plate of good cooked food, jollof or stew",area:"Ikeja, Lagos",country:"Nigeria",contact:"",photoUrl:""},
+   quantity:"6 bowls",wantItem:"A plate of good cooked food, jollof or stew",area:"Ikeja",region:"Lagos",country:"Nigeria",contact:"",photoUrl:""},
   {ownerName:"Example: Kwame",haveItem:"Garden eggs and okra from my small farm",category:"Fruit & vegetables",
-   quantity:"One basket",wantItem:"Rice, beans or cooking oil",area:"Kumasi",country:"Ghana",contact:"",photoUrl:""},
+   quantity:"One basket",wantItem:"Rice, beans or cooking oil",area:"Kumasi",region:"Ashanti",country:"Ghana",contact:"",photoUrl:""},
   {ownerName:"Example: Wanjiru",haveItem:"Home-cooked chapati and bean stew",category:"Cooked food",
-   quantity:"Serves 4",wantItem:"Fresh fruit or green vegetables",area:"Nairobi",country:"Kenya",contact:"",photoUrl:""},
+   quantity:"Serves 4",wantItem:"Fresh fruit or green vegetables",area:"Nairobi",region:"Nairobi",country:"Kenya",contact:"",photoUrl:""},
   {ownerName:"Example: Thandiwe",haveItem:"Small tomato and pepper plants, ready to plant",category:"Seeds & seedlings",
-   quantity:"20 small plants",wantItem:"Help to clear my small garden, or maize flour",area:"Soweto, Johannesburg",country:"South Africa",contact:"",photoUrl:""}
+   quantity:"20 small plants",wantItem:"Help to clear my small garden, or maize flour",area:"Soweto, Johannesburg",region:"Gauteng",country:"South Africa",contact:"",photoUrl:""},
+  {ownerName:"Example: Fatou",haveItem:"Clean children's clothes and shoes, good condition",category:"Clothes & shoes",
+   quantity:"One bag",wantItem:"Rice, beans or school books",area:"Dakar",region:"Dakar",country:"Senegal",contact:"",photoUrl:""},
+  {ownerName:"Example: Joseph",haveItem:"I can repair bicycles and small farm tools",category:"Repairs",
+   quantity:"Weekend help",wantItem:"Fresh vegetables, eggs or maize flour",area:"Kampala",region:"Central",country:"Uganda",contact:"",photoUrl:""},
+  {ownerName:"Example: Grace",haveItem:"Extra school books and notebooks",category:"Books & school",
+   quantity:"12 books",wantItem:"Help with hair braiding, or fresh fruit",area:"Lusaka",region:"Lusaka",country:"Zambia",contact:"",photoUrl:""},
+  {ownerName:"Example: Emmanuel",haveItem:"Fresh fish, cleaned and packed",category:"Fish",
+   quantity:"3 kg",wantItem:"Plantain, cassava or cooking oil",area:"Douala",region:"Littoral",country:"Cameroon",contact:"",photoUrl:""},
+  {ownerName:"Example: Aisha",haveItem:"Homemade soap and shea butter cream",category:"Crafts & homemade soap",
+   quantity:"10 bars",wantItem:"Tailoring help or children's shoes",area:"Houston",region:"Texas",country:"USA",contact:"",photoUrl:""},
+  {ownerName:"Example: Daniel",haveItem:"I can help with maths and English tutoring",category:"Tutoring",
+   quantity:"2 hours a week",wantItem:"Home-cooked food or fresh vegetables",area:"London",region:"England",country:"UK",contact:"",photoUrl:""},
+  {ownerName:"Example: Marie",haveItem:"Bananas, avocados and passion fruit",category:"Fruit & vegetables",
+   quantity:"One crate",wantItem:"Beans, rice or help in the garden",area:"Kigali",region:"Kigali",country:"Rwanda",contact:"",photoUrl:""},
+  {ownerName:"Example: Samuel",haveItem:"Strong wooden chairs, made by hand",category:"Furniture",
+   quantity:"4 chairs",wantItem:"Tools, seeds or a bag of maize",area:"Harare",region:"Harare",country:"Zimbabwe",contact:"",photoUrl:""}
 ];
 
 const stored = JSON.parse(localStorage.getItem("barter-config") || "{}");
@@ -235,7 +309,7 @@ function sheetRowsToListings(text){
   const headers=rows[0].map(h=>h.trim().toLowerCase());
   const find=(...words)=>headers.findIndex(h=>words.some(w=>h.includes(w)));
   const col={ name:find("your name","name"), area:find("area","city","town","location","where"),
-    country:find("country"), have:find("have","offering","giving"), want:find("want","looking","need","return"),
+    country:find("country"), region:find("state","region","province","county"), have:find("have","offering","giving"), want:find("want","looking","need","return"),
     quantity:find("quantity","how much","amount"), category:find("category","type"),
     contact:find("contact","phone","whatsapp","email"), photo:find("photo","picture","image") };
   const get=(row,i)=> i>=0 ? (row[i]||"").trim() : "";
@@ -243,7 +317,7 @@ function sheetRowsToListings(text){
     ownerName:get(row,col.name)||"A community member",
     haveItem:get(row,col.have), category:get(row,col.category)||"Other",
     quantity:get(row,col.quantity), wantItem:get(row,col.want)||"Open to offers",
-    area:get(row,col.area)||"Location not provided", country:get(row,col.country),
+    area:get(row,col.area)||"Location not provided", region:get(row,col.region), country:get(row,col.country),
     photoUrl:/^https:\/\/[^/]*\.googleusercontent\.com\//.test(get(row,col.photo))?get(row,col.photo):""
   })).filter(l=>l.haveItem).reverse();
 }
@@ -255,24 +329,45 @@ function allCards(){
   ];
 }
 
+function placeText(c){return [c.area,c.region,c.country].filter(Boolean).join(", ");}
 function renderLocations(){
-  const places=[...new Set(allCards().map(c=>c.country?c.area+", "+c.country:c.area))].sort();
-  const sel=$("location"); const current=sel.value;
-  sel.innerHTML="<option>All places</option>"+places.map(p=>"<option>"+esc(p)+"</option>").join("");
-  if(places.includes(current)) sel.value=current;
+  const countrySel=$("country"); const currentCountry=countrySel.value;
+  const listingCountries=[...new Set(allCards().map(c=>c.country).filter(Boolean))];
+  const countries=[...COUNTRIES,...listingCountries.filter(c=>!COUNTRIES.includes(c))];
+  countrySel.innerHTML='<option value="">All countries</option>'+countries.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+  if(countries.includes(currentCountry)) countrySel.value=currentCountry;
+  renderRegions();
+  const catSel=$("category");
+  catSel.innerHTML='<option value="All">All categories</option>'+CATEGORIES.map(c=>'<option value="'+esc(c)+'">'+esc(plain(c))+'</option>').join("");
+  catSel.value=activeCategory;
+  const cities=[...new Set(allCards().map(c=>c.area).filter(Boolean))].sort();
+  $("citySuggestions").innerHTML=cities.map(c=>'<option value="'+esc(c)+'">').join("");
+}
+function renderRegions(){
+  const country=$("country").value;
+  const fromListings=allCards().filter(c=>!country||c.country===country).map(c=>c.region).filter(Boolean);
+  const suggested=country?(REGIONS[country]||[]):Object.values(REGIONS).flat();
+  const regions=[...new Set([...fromListings,...suggested])].sort();
+  const sel=$("region"); const current=sel.value;
+  sel.innerHTML='<option value="">All states and regions</option>'+regions.map(r=>'<option value="'+esc(r)+'">'+esc(r)+'</option>').join("");
+  if(regions.includes(current)) sel.value=current;
 }
 
 function render(){
   const q=$("search").value.trim().toLowerCase();
-  const loc=$("location").value;
+  const country=$("country").value;
+  const region=$("region").value;
+  const city=$("city").value.trim().toLowerCase();
   const visible=allCards().filter(c=>{
     if(activeCategory!=="All"&&c.category!==activeCategory) return false;
-    const place=c.country?c.area+", "+c.country:c.area;
-    if(loc!=="All places"&&place!==loc) return false;
+    if(country&&c.country!==country) return false;
+    if(region&&c.region!==region) return false;
+    if(city&&!(c.area+" "+(c.region||"")).toLowerCase().includes(city)) return false;
     if(!q) return true;
-    const hay=(c.haveItem+" "+c.wantItem+" "+c.area+" "+c.country+" "+c.ownerName+" "+c.category).toLowerCase();
+    const hay=(c.haveItem+" "+c.wantItem+" "+c.area+" "+(c.region||"")+" "+c.country+" "+c.ownerName+" "+c.category+" "+plain(c.category)).toLowerCase();
     return q.split(/\s+/).every(w=>hay.includes(w));
   });
+  $("resultsCount").textContent=visible.length+(visible.length===1?" trade found":" trades found");
   $("count").textContent = sheetListings.length
     ? sheetListings.length+(sheetListings.length===1?" available trade":" available trades")
     : "The listings below are examples showing how the board works.";
@@ -285,9 +380,9 @@ function render(){
       <h3 style="margin:.6rem 0 .2rem">${esc(c.haveItem)}</h3>
       ${c.quantity?`<p class="meta" style="margin:0">${esc(c.quantity)}</p>`:""}
       <p><span class="want">Looking for in return:</span> ${esc(c.wantItem)}</p>
-      <p class="meta"><strong style="color:var(--ink)">${esc(c.ownerName)}</strong> · ${esc(c.area)}${c.country?", "+esc(c.country):""}</p>
+      <p class="meta"><strong style="color:var(--ink)">${esc(c.ownerName)}</strong> · ${esc(placeText(c))}</p>
       <div class="row" style="margin-top:.8rem">
-        <a class="btn" href="${esc(CONFIG.responseFormUrl)}" target="_blank" rel="noreferrer" data-respond="${esc(c.haveItem)} — ${esc(c.ownerName)}, ${esc(c.area)}${c.country?", "+esc(c.country):""}">I want to trade</a>
+        <a class="btn" href="${esc(CONFIG.responseFormUrl)}" target="_blank" rel="noreferrer" data-respond="${esc(c.haveItem)} — ${esc(c.ownerName)}, ${esc(placeText(c))}">I want to trade</a>
         <a class="btn ghost" href="${config.formUrl?esc(config.formUrl):"#setup"}" ${config.formUrl?'target="_blank" rel="noreferrer"':""}>Post your own offer</a>
       </div>
       <p class="meta">Tap “I want to trade” to answer this post privately. We will copy the post name for you to paste in the form. No public comments, so phone numbers stay safe.</p>
@@ -298,7 +393,7 @@ function renderChips(){
   $("chips").innerHTML=["All",...CATEGORIES].map(name=>
     `<button type="button" class="chip" aria-pressed="${name===activeCategory}" data-cat="${esc(name)}">${esc(plain(name))}</button>`).join("");
   document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{
-    activeCategory=btn.dataset.cat; renderChips(); render();
+    activeCategory=btn.dataset.cat; $("category").value=activeCategory; renderChips(); render();
   }));
 }
 
@@ -336,7 +431,19 @@ $("setupForm").addEventListener("submit",(e)=>{
 });
 document.addEventListener("click",(e)=>{const a=e.target.closest("[data-respond]");if(!a)return;const t=a.dataset.respond;if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});a.textContent="Opening form, post name copied";setTimeout(()=>a.textContent="I want to trade",2500);});
 $("search").addEventListener("input",render);
-$("location").addEventListener("change",render);
+$("city").addEventListener("input",render);
+$("country").addEventListener("change",()=>{$("region").value="";renderRegions();render();});
+$("region").addEventListener("change",render);
+$("category").addEventListener("change",()=>{activeCategory=$("category").value;renderChips();render();});
+$("clearFilters").addEventListener("click",()=>{
+  $("search").value="";$("city").value="";$("country").value="";$("region").value="";
+  activeCategory="All";$("category").value="All";renderRegions();renderChips();render();
+});
+document.querySelectorAll("[data-place]").forEach(btn=>btn.addEventListener("click",()=>{
+  const [country,region,city]=btn.dataset.place.split("|");
+  $("country").value=country;renderRegions();$("region").value=region;$("city").value=city;render();
+  document.getElementById("board").scrollIntoView({behavior:"smooth"});
+}));
 
 applyConfig(); renderChips(); loadSheet();
 </script>
