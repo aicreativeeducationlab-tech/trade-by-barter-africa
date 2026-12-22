@@ -9,20 +9,20 @@ You have a plate of good food. I have fresh fruit bowls. Let us trade.
 ## How it works
 
 1. Tap **Post what you have**.
-2. Write what you have. Write what you want. Write your area.
+2. Tell people what you have and what you want in return. Add your town or area, so people near you can find you.
 3. Tap **See what people have** to see other people.
-4. Use **Search your area** to find people near you.
+4. Use **Search your area** to find people near you. Tap a category to see similar posts.
 5. Agree first. Meet in a public place. Trade.
 
 ## What you can trade
 
-Not only food. You can trade things. You can also trade your skill and your help.
+You can trade more than food. Extra items count, and so do skills and services.
 
 - **Food and farm food:** cooked food, fruit and vegetables, rice, beans and maize, seeds and small plants, eggs, chickens and goats, and fish.
 - **Things for home and family:** clothes and shoes, things for the home, chairs and tables, tools and farm tools, books and school things, phones and radios, hand-made things, home-made soap, firewood and charcoal.
 - **Skills and help:** hair work, sewing clothes, fixing things, rides, teaching, farm work, cleaning and building work.
 
-**Not allowed:** stolen things, guns or knives for harm, drugs, old food that can make people sick, or medicine from a doctor. If it is not safe, do not post it. If the law says no, do not post it.
+**Not allowed:** stolen things, guns or knives for harm, drugs, old food that can make people sick, or medicine from a doctor. If it is not safe, do not post it. If the law says no, do not post it. Posts that break these rules will be removed.
 
 ## Trade safely
 
@@ -34,8 +34,8 @@ Please read this first. Read it before you meet anyone.
 - Tell a person you trust where you are going. Tell them who you will meet. Tell them when you will come back.
 - Do not give your home address. Do not ask a stranger to come to your home. Do not go to their home.
 - Charge your phone before you go. Keep your money safe. Do not share bank details. Do not share passwords. Do not carry a lot of cash.
-- Look at the food or things before you trade. Check if the food is fresh. Smell it. Count it together.
-- Wash fruit and vegetables well. Cook food well. Eat cooked food when it is fresh. If it looks bad or smells bad, do not eat it.
+- Check the items together before you swap. Make sure food is fresh, clean and safely packed. Ask when cooked food was made, and ask what is in it if you have allergies.
+- Wash fruit and vegetables well, and cook food thoroughly. Eat cooked food while it is fresh. If food does not look fresh, do not eat it.
 - Agree on the trade before you meet. Be careful if the person changes the place or time at the last minute.
 - Trust your feelings. If something feels wrong, walk away. Your safety comes first.
 - Women, young people and old people: take extra care. Bring a person with you. Stay where people can see you. Finish before dark.
