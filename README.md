@@ -1,6 +1,6 @@
 # Trade by Barter
 
-Trade what you have for what you need, without money changing hands.
+Turn your extras into what you need. Trade fresh food, useful goods, and skills with people near you, save money, waste less, and get to know your neighbors.
 
 ## How it works
 
@@ -35,7 +35,7 @@ Please read these safety guidelines carefully before arranging to meet anyone.
 - Agree on exactly what will be exchanged before you meet, and be cautious if the other person tries to change the place, time, or terms at the last minute.
 - Trust your instincts. If anything feels wrong, walk away, because no trade is worth putting your safety at risk.
 - Women, young people, and older people should take extra care: bring someone along, stay where people can see you, and finish before dark.
-- Report unsafe or dishonest behaviour to the organizer, and contact the police if necessary, so that action can be taken and other members of the community stay protected.
+- Report unsafe or dishonest behavior to the organizer, and contact the police if necessary, so that action can be taken and other members of the community stay protected.
 
 ## Post an offer
 
@@ -53,7 +53,7 @@ The example listings on the page are not real people. They are there to show vis
 
 ## Free to use
 
-Any community is welcome to copy this board and adapt it for local use. Grown by us, traded by us, and shared among our communities.
+Any community is welcome to copy this board and adapt it for local use. Trade locally. Waste less. Help your neighbors.
 
 
 ## Answer a post

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Trade by Barter — Trade What You Have for What You Need</title>
-<meta name="description" content="A community barter board for Africa where people exchange food, household goods, and skills with others nearby, without money changing hands." />
+<meta name="description" content="Turn your extras into what you need. Trade fresh food, useful goods, and skills with people near you, save money, and waste less." />
 <style>
   :root{
     --bg:#edf2e2; --surface:#fffdf6; --alt:#e3ecd2; --ink:#1c2b1a; --dim:#5c6b57;
@@ -63,6 +63,7 @@
 <main>
   <div class="weave" aria-hidden="true"></div>
   <h1>Trade what you have for what you need</h1>
+  <p class="lede">Turn your extras into what you need. Trade fresh food, useful goods, and skills with people near you, save money, waste less, and get to know your neighbors.</p>
   <div class="row">
     <a class="btn" id="postBtn" href="#setup">Post an offer</a>
     <a class="btn ghost" href="#board">Browse available trades</a>
@@ -113,7 +114,7 @@
         <li>Agree on exactly what will be exchanged before you meet, and be cautious if the other person tries to change the place, time, or terms at the last minute.</li>
         <li>Trust your instincts. If anything feels wrong, walk away, because no trade is worth putting your safety at risk.</li>
         <li>Women, young people, and older people should take extra care: bring someone along, stay where people can see you, and finish before dark.</li>
-        <li>Report unsafe or dishonest behaviour to the organizer, and contact the police if necessary, so that action can be taken and other members of the community stay protected.</li>
+        <li>Report unsafe or dishonest behavior to the organizer, and contact the police if necessary, so that action can be taken and other members of the community stay protected.</li>
     </ul>
   </section>
 
@@ -153,16 +154,16 @@
     <p class="meta">Or tap a category below to browse.</p>
     <div class="chips" id="chips" role="group" aria-label="Filter offers by category"></div>
     <div class="card" style="margin-top:1rem"><strong>Like a post? Tap “I want to trade” on it.</strong>
-      <p class="meta">That opens a short private form, like sending a message on Facebook Marketplace. Write your name, your town, the post you are answering, what you will give in return, and your phone or WhatsApp. The person in charge will connect you and the poster. There are no public comments under posts on this free page, because public comments need a database. Private answers keep phone numbers safe. Only share your number after you both agree to trade, meet in the day in a public place, and bring a friend.</p></div>
+      <p class="meta">That opens a short private form, like sending a message on Facebook Marketplace. Write your name, your town, the post you are answering, what you will give in return, and your phone or WhatsApp. The person in charge will connect you and the poster. There are no public comments under posts on this free page, because public comments need a database. Private answers keep phone numbers safe. Only share your number after you both agree to trade, meet during the day in a public place, and bring a friend.</p></div>
     <p class="notice" id="sheetNotice" role="status"></p>
     <div class="grid" id="listings"></div>
-    <p class="meta" id="empty" hidden>No trades match those filters yet. Try clearing a filter, choose a nearby city, or be the first person in your area to post an offer.</p>
+    <p class="meta" id="empty" hidden>No trades match those filters yet. Try clearing a filter, choosing a nearby city, or be the first person in your area to post an offer.</p>
   </section>
 
   <section aria-label="Community">
-    <h2>We can provide for ourselves</h2>
-    <p class="lede">Africa has the land, space, and resources for our communities to grow food and support one another.
-    Barter works when people have food, goods, and skills to share, and farmers, cooks, traders, and skilled helpers are all welcome here.</p>
+    <h2>Why trade with your neighbors?</h2>
+    <p class="lede">Your extra food, goods, and skills are valuable to someone nearby. Trading locally keeps good things in use, puts fresh food on more tables, and helps neighbors look out for one another.
+    Farmers, cooks, traders, makers, and skilled helpers are all welcome here. Post what you have, find what you need, and make a fair trade close to home.</p>
     <div class="card">
       <strong>Remember these safety basics</strong>
       <ul>
@@ -199,7 +200,7 @@
     </form>
   </section>
 
-  <footer>Grown by us, traded by us, and shared among our communities.</footer>
+  <footer>Trade locally. Waste less. Help your neighbors.</footer>
 </main>
 
 <script>
@@ -240,30 +241,30 @@ const REGIONS = {
 
 /* Example listings only; these are not real people. */
 const EXAMPLES = [
-  {ownerName:"Example: Amina",haveItem:"Fresh fruit bowls, mango, pineapple and orange",category:"Fruit & vegetables",
-   quantity:"6 bowls",wantItem:"A plate of good cooked food, jollof or stew",area:"Ikeja",region:"Lagos",country:"Nigeria",contact:"",photoUrl:""},
+  {ownerName:"Example: Amina",haveItem:"Fresh fruit bowls with mango, pineapple, and orange",category:"Fruit & vegetables",
+   quantity:"6 bowls",wantItem:"A plate of good cooked food, such as jollof or stew",area:"Ikeja",region:"Lagos",country:"Nigeria",contact:"",photoUrl:""},
   {ownerName:"Example: Kwame",haveItem:"Garden eggs and okra from my small farm",category:"Fruit & vegetables",
-   quantity:"One basket",wantItem:"Rice, beans or cooking oil",area:"Kumasi",region:"Ashanti",country:"Ghana",contact:"",photoUrl:""},
+   quantity:"One basket",wantItem:"Rice, beans, or cooking oil",area:"Kumasi",region:"Ashanti",country:"Ghana",contact:"",photoUrl:""},
   {ownerName:"Example: Wanjiru",haveItem:"Home-cooked chapati and bean stew",category:"Cooked food",
    quantity:"Serves 4",wantItem:"Fresh fruit or green vegetables",area:"Nairobi",region:"Nairobi",country:"Kenya",contact:"",photoUrl:""},
   {ownerName:"Example: Thandiwe",haveItem:"Small tomato and pepper plants, ready to plant",category:"Seeds & seedlings",
-   quantity:"20 small plants",wantItem:"Help to clear my small garden, or maize flour",area:"Soweto, Johannesburg",region:"Gauteng",country:"South Africa",contact:"",photoUrl:""},
+   quantity:"20 small plants",wantItem:"Help clearing my small garden, or maize flour",area:"Soweto, Johannesburg",region:"Gauteng",country:"South Africa",contact:"",photoUrl:""},
   {ownerName:"Example: Fatou",haveItem:"Clean children's clothes and shoes, good condition",category:"Clothes & shoes",
-   quantity:"One bag",wantItem:"Rice, beans or school books",area:"Dakar",region:"Dakar",country:"Senegal",contact:"",photoUrl:""},
+   quantity:"One bag",wantItem:"Rice, beans, or school books",area:"Dakar",region:"Dakar",country:"Senegal",contact:"",photoUrl:""},
   {ownerName:"Example: Joseph",haveItem:"I can repair bicycles and small farm tools",category:"Repairs",
-   quantity:"Weekend help",wantItem:"Fresh vegetables, eggs or maize flour",area:"Kampala",region:"Central",country:"Uganda",contact:"",photoUrl:""},
+   quantity:"Weekend help",wantItem:"Fresh vegetables, eggs, or maize flour",area:"Kampala",region:"Central",country:"Uganda",contact:"",photoUrl:""},
   {ownerName:"Example: Grace",haveItem:"Extra school books and notebooks",category:"Books & school",
    quantity:"12 books",wantItem:"Help with hair braiding, or fresh fruit",area:"Lusaka",region:"Lusaka",country:"Zambia",contact:"",photoUrl:""},
   {ownerName:"Example: Emmanuel",haveItem:"Fresh fish, cleaned and packed",category:"Fish",
-   quantity:"3 kg",wantItem:"Plantain, cassava or cooking oil",area:"Douala",region:"Littoral",country:"Cameroon",contact:"",photoUrl:""},
+   quantity:"3 kg",wantItem:"Plantain, cassava, or cooking oil",area:"Douala",region:"Littoral",country:"Cameroon",contact:"",photoUrl:""},
   {ownerName:"Example: Aisha",haveItem:"Homemade soap and shea butter cream",category:"Crafts & homemade soap",
    quantity:"10 bars",wantItem:"Tailoring help or children's shoes",area:"Houston",region:"Texas",country:"USA",contact:"",photoUrl:""},
   {ownerName:"Example: Daniel",haveItem:"I can help with maths and English tutoring",category:"Tutoring",
    quantity:"2 hours a week",wantItem:"Home-cooked food or fresh vegetables",area:"London",region:"England",country:"UK",contact:"",photoUrl:""},
-  {ownerName:"Example: Marie",haveItem:"Bananas, avocados and passion fruit",category:"Fruit & vegetables",
-   quantity:"One crate",wantItem:"Beans, rice or help in the garden",area:"Kigali",region:"Kigali",country:"Rwanda",contact:"",photoUrl:""},
+  {ownerName:"Example: Marie",haveItem:"Bananas, avocados, and passion fruit",category:"Fruit & vegetables",
+   quantity:"One crate",wantItem:"Beans, rice, or help in the garden",area:"Kigali",region:"Kigali",country:"Rwanda",contact:"",photoUrl:""},
   {ownerName:"Example: Samuel",haveItem:"Strong wooden chairs, made by hand",category:"Furniture",
-   quantity:"4 chairs",wantItem:"Tools, seeds or a bag of maize",area:"Harare",region:"Harare",country:"Zimbabwe",contact:"",photoUrl:""}
+   quantity:"4 chairs",wantItem:"Tools, seeds, or a bag of maize",area:"Harare",region:"Harare",country:"Zimbabwe",contact:"",photoUrl:""}
 ];
 
 const stored = JSON.parse(localStorage.getItem("barter-config") || "{}");
@@ -382,7 +383,7 @@ function render(){
         <a class="btn" href="${esc(CONFIG.responseFormUrl)}" target="_blank" rel="noreferrer" data-respond="${esc(c.haveItem)} — ${esc(c.ownerName)}, ${esc(placeText(c))}">I want to trade</a>
         <a class="btn ghost" href="${config.formUrl?esc(config.formUrl):"#setup"}" ${config.formUrl?'target="_blank" rel="noreferrer"':""}>Post your own offer</a>
       </div>
-      <p class="meta">Tap “I want to trade” to answer this post privately. We will copy the post name for you to paste in the form. No public comments, so phone numbers stay safe.</p>
+      <p class="meta">Tap “I want to trade” to answer this post privately. We will copy the post name for you to paste in the form. There are no public comments, so phone numbers stay safe.</p>
     </article>`).join("");
 }
 
@@ -426,7 +427,7 @@ $("setupForm").addEventListener("submit",(e)=>{
   localStorage.setItem("barter-config",JSON.stringify(config));
   applyConfig(); loadSheet();
 });
-document.addEventListener("click",(e)=>{const a=e.target.closest("[data-respond]");if(!a)return;const t=a.dataset.respond;if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});a.textContent="Opening form, post name copied";setTimeout(()=>a.textContent="I want to trade",2500);});
+document.addEventListener("click",(e)=>{const a=e.target.closest("[data-respond]");if(!a)return;const t=a.dataset.respond;if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});a.textContent="Opening the form. The post name has been copied.";setTimeout(()=>a.textContent="I want to trade",2500);});
 $("search").addEventListener("input",render);
 $("city").addEventListener("input",render);
 $("country").addEventListener("change",()=>{$("region").value="";renderRegions();render();});
