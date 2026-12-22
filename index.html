@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trade by Barter — Your surplus is someone's supper</title>
+<meta name="description" content="A community barter board for Africa. Post what you have, say what you want, swap with neighbors. No money, no database: Google Forms + Sheets power the board." />
+<style>
+  :root{
+    --bg:#edf2e2; --surface:#fffdf6; --alt:#e3ecd2; --ink:#1c2b1a; --dim:#5c6b57;
+    --border:#cfdcbc; --green:#14532d; --on-green:#fdf6e3; --clay:#c2511f; --gold:#e8a317;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+  main{max-width:1024px;margin:0 auto;padding:20px 16px 64px}
+  h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:.4em 0 .2em;font-weight:800}
+  h2{font-size:1.6rem;font-weight:800;margin:1.4em 0 .4em}
+  .lede{font-size:1.15rem;color:var(--dim);max-width:42rem}
+  .weave{height:14px;border-radius:4px;background:
+    repeating-linear-gradient(45deg,var(--gold) 0 10px,transparent 10px 20px),
+    repeating-linear-gradient(-45deg,var(--clay) 0 10px,var(--green) 10px 20px)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;border-radius:999px;
+    background:var(--green);color:var(--on-green);font-weight:700;font-size:1rem;padding:.8rem 1.4rem;text-decoration:none}
+  .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--border)}
+  .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.2rem}
+  .steps{display:grid;gap:.75rem;margin-top:2rem}
+  @media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1rem}
+  .grid{display:grid;gap:1rem;margin-top:1rem}
+  .badge{display:inline-block;border-radius:999px;background:var(--alt);padding:.15rem .6rem;font-size:.75rem;font-weight:700}
+  .badge.example{background:var(--gold);color:#3a2a00}
+  .want{color:var(--clay);font-weight:700}
+  .meta{color:var(--dim);font-size:.9rem}
+  input,select{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:12px;
+    background:var(--surface);color:var(--ink);font-size:1rem}
+  label{font-weight:600;font-size:.9rem;display:block;margin-bottom:.3rem}
+  .filters{display:grid;gap:.75rem;margin-top:1.5rem}
+  @media(min-width:640px){.filters{grid-template-columns:1fr 240px}}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+  .chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;
+    padding:.45rem .9rem;font-weight:600;cursor:pointer;font-size:.9rem;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--clay);color:#fff;border-color:var(--clay)}
+  .photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:.75rem}
+  .setup{display:grid;gap:1rem;margin-top:1rem}
+  footer{border-top:1px solid var(--border);margin-top:3rem;padding-top:1.2rem;color:var(--dim);font-size:.9rem}
+  .notice{font-weight:600;color:var(--clay)}
+  .safety{border:3px solid var(--clay);background:#fff3e0;border-radius:16px;padding:1rem 1.2rem;margin-top:2rem}
+  .safety h2{margin-top:.2em;color:var(--clay)}
+</style>
+</head>
+<body>
+<main>
+  <div class="weave" aria-hidden="true"></div>
+  <h1>Your surplus is someone&rsquo;s supper.</h1>
+  <p class="lede">We have the land, the space and the resources to grow our own food.
+  You have a plate of good food, I have fresh fruit bowls you will like. Let&rsquo;s trade.
+  No money, just neighbors feeding neighbors.</p>
+  <div class="row">
+    <a class="btn" id="postBtn" href="#setup">Post what you have</a>
+    <a class="btn ghost" href="#board">Browse trades</a>
+    <a class="btn ghost" href="#what-can-be-bartered">What can be bartered</a>
+    <a class="btn ghost" href="#barter-safely">Barter Safely</a>
+    <span class="meta" id="count" role="status"></span>
+  </div>
+
+  <section class="steps" aria-label="How it works">
+    <div class="card"><strong>1. Grow or cook a little extra</strong>
+      <p class="meta">Fruit from your tree, greens from your garden, one more plate than your family needs.</p></div>
+    <div class="card"><strong>2. Post have and want</strong>
+      <p class="meta">Fill the community Google Form: what you have, what you want back, and your area.</p></div>
+    <div class="card"><strong>3. Swap in person</strong>
+      <p class="meta">Agree the trade, meet somewhere public, exchange, and both go home fed.</p></div>
+  </section>
+
+
+  <section id="what-can-be-bartered" aria-label="What can be bartered">
+    <h2>What can be bartered</h2>
+    <p class="lede">Not only food. If you have something useful, or a skill to offer, you can trade it.</p>
+    <div class="steps">
+      <div class="card"><strong>Food and farm</strong>
+        <p class="meta">Cooked food, fruit and vegetables, grains and staples, seeds and seedlings,
+        eggs, livestock and poultry, and fish.</p></div>
+      <div class="card"><strong>Goods for home and family</strong>
+        <p class="meta">Clothes and shoes, household goods, furniture, tools and farm tools,
+        books and school things, electronics, crafts, homemade soap, firewood and charcoal.</p></div>
+      <div class="card"><strong>Skills and help</strong>
+        <p class="meta">Hair and beauty, tailoring, repairs, transport, tutoring, and farming,
+        cleaning or building help.</p></div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <strong>Not allowed</strong>
+      <p class="meta">No illegal items, stolen goods, weapons, drugs, expired food, or prescription
+      medicine. If it is not safe or not legal, do not post it.</p>
+    </div>
+  </section>
+
+  <section id="barter-safely" class="safety" aria-label="Barter safely advisory">
+    <h2>Barter Safely</h2>
+    <p><strong>Please read this before you meet anyone.</strong></p>
+    <ul>
+        <li>Barter in the daytime only. Never barter late at night or before sunrise.</li>
+        <li>Meet in a busy public place where people can see you, near a market, a police post, a school gate, a place of worship, or a known community spot.</li>
+        <li>Best not to barter alone. Bring a friend or family member, especially the first time.</li>
+        <li>Tell someone you trust where you are going, who you are meeting, and when you should be back. Share your live location if you can.</li>
+        <li>Do not give your home address. Do not invite a stranger to your home, and do not go to their home.</li>
+        <li>Keep your phone charged. Keep your money, bank details, and passwords private. Do not carry large cash for a barter.</li>
+        <li>Look at the food or goods before you trade. Check freshness, smell, and quantity together.</li>
+        <li>Wash fruit and vegetables well. Cook food properly and eat cooked food while it is fresh. If it looks or smells bad, do not eat it.</li>
+        <li>Agree the trade before you meet. If the person changes the place, the time, or the deal at the last minute, be careful.</li>
+        <li>Trust your feelings. If something feels wrong, walk away. No trade is worth your safety.</li>
+        <li>Women, young people, and elders: take extra care. Bring someone, stay in public, and finish before dark.</li>
+        <li>Report bad actors to the organizer and to local authorities if needed, so they can be removed and others stay safe.</li>
+    </ul>
+  </section>
+
+  <section id="board" aria-label="Swap board">
+    <h2>Available to trade</h2>
+    <div class="filters">
+      <div><label for="search">Search</label>
+        <input id="search" type="search" placeholder="Search mango, eggs, clothes, tailoring, tools…" /></div>
+      <div><label for="location">Location</label>
+        <select id="location"><option>All places</option></select></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Category"></div>
+    <p class="notice" id="sheetNotice" role="status"></p>
+    <div class="grid" id="listings"></div>
+    <p class="meta" id="empty" hidden>Nothing here yet for that search. Be the first in your area and post a trade.</p>
+  </section>
+
+  <section aria-label="Community">
+    <h2>Building a self-sufficient community</h2>
+    <p class="lede">Africa has the land, the space and the resources to feed itself. Barter works
+    when people actually have things to trade, so this board is for growers, cooks, traders and
+    helpers. If it has value, it can trade.</p>
+    <div class="card">
+      <strong>Trade safely</strong>
+      <ul>
+        <li>Meet in a public place, in daylight, and bring a friend if you can.</li>
+        <li>Check the food together before you swap. Fresh in, fresh out.</li>
+        <li>Agree quantities before you meet.</li>
+        <li>Only share your phone number with people you are really trading with.</li>
+      </ul>
+      <p id="docLinkWrap" hidden><a class="btn ghost" id="docLink" target="_blank" rel="noreferrer">Read the community guide</a></p>
+    </div>
+  </section>
+
+  <section id="setup" aria-label="Community setup">
+    <h2>Organizer setup: Google Form + Sheet, no database</h2>
+    <ol>
+      <li>Make a free <strong>Google Form</strong> with these questions: your name, area/town, country,
+        what you have, category, quantity, what you want in return, contact method, photo link (optional).</li>
+      <li>Link the form to a <strong>Google Sheet</strong> (Responses tab). In the Sheet: File &rarr; Share &rarr;
+        Publish to web &rarr; choose CSV &rarr; copy that link.</li>
+      <li>Paste both links below and save. Anyone can then post through the form, and every post
+        appears on this board, searchable by location, category and keyword.</li>
+      <li>Optional: a <strong>Google Doc</strong> for community rules. Paste its link too.</li>
+    </ol>
+    <p class="meta">Contact details from the form are never shown on the public board. They stay in
+    your Sheet, so you as organizer connect the two traders.</p>
+    <form class="setup card" id="setupForm">
+      <div><label for="formUrl">Google Form link (post yours)</label>
+        <input id="formUrl" placeholder="https://docs.google.com/forms/… or https://forms.gle/…" /></div>
+      <div><label for="sheetUrl">Published Google Sheet CSV link (the board feed)</label>
+        <input id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/…/pub?output=csv" /></div>
+      <div><label for="docUrl">Google Doc link (community rules, optional)</label>
+        <input id="docUrl" placeholder="https://docs.google.com/document/d/…" /></div>
+      <div class="row" style="margin-top:0">
+        <button class="btn" type="submit">Save links and go live</button>
+        <span class="meta" id="setupStatus" role="status"></span>
+      </div>
+      <p class="meta">Saved in this browser. To make the links permanent for every visitor, paste them
+      into the CONFIG lines at the top of this file&rsquo;s script before uploading to GitHub.</p>
+    </form>
+  </section>
+
+  <footer>Grown by us, traded by us, eaten by us. Every swap is a small step toward feeding ourselves from our own land.</footer>
+</main>
+
+<script>
+"use strict";
+/* ===== Organizer: paste your links here to make them permanent for everyone ===== */
+const CONFIG = {
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSezDZfe8QLw_sAjeT4GQPWLIcYdKS6X8fivmqK75imT68wRGQ/viewform",
+  sheetCsvUrl: "",// Paste CSV from publishing ONLY the Public tab. Private sheet: [private listings sheet, link kept with organizer]
+  docUrl: ""      // Optional Google Doc with community rules
+};
+/* =============================================================================== */
+
+const CATEGORIES = ["Cooked food", "Fruit & vegetables", "Grains & staples", "Seeds & seedlings", "Eggs", "Livestock & poultry", "Fish", "Clothes & shoes", "Household goods", "Furniture", "Tools & farm tools", "Books & school", "Electronics", "Hair & beauty", "Tailoring", "Repairs", "Transport", "Tutoring", "Farming, cleaning & building help", "Crafts & homemade soap", "Firewood & charcoal", "Other"];
+
+/* Clearly labeled starter examples so people see how a post looks. */
+const EXAMPLES = [
+  {ownerName:"Example: Amina",haveItem:"Fresh fruit bowls, mango, pineapple and orange",category:"Fruit & vegetables",
+   quantity:"6 bowls",wantItem:"A plate of good cooked food, jollof or stew",area:"Ikeja, Lagos",country:"Nigeria",contact:"",photoUrl:""},
+  {ownerName:"Example: Kwame",haveItem:"Garden eggs and okra from my backyard farm",category:"Fruit & vegetables",
+   quantity:"One basket",wantItem:"Rice, beans or cooking oil",area:"Kumasi",country:"Ghana",contact:"",photoUrl:""},
+  {ownerName:"Example: Wanjiru",haveItem:"Home-cooked chapati and bean stew",category:"Cooked food",
+   quantity:"Serves 4",wantItem:"Fresh fruit or leafy greens, sukuma wiki",area:"Nairobi",country:"Kenya",contact:"",photoUrl:""},
+  {ownerName:"Example: Thandiwe",haveItem:"Tomato and pepper seedlings, ready to plant",category:"Seeds & seedlings",
+   quantity:"20 seedlings",wantItem:"Help clearing a small garden bed, or maize meal",area:"Soweto, Johannesburg",country:"South Africa",contact:"",photoUrl:""}
+];
+
+const stored = JSON.parse(localStorage.getItem("barter-config") || "{}");
+const config = {
+  formUrl: stored.formUrl || CONFIG.formUrl,
+  sheetCsvUrl: stored.sheetCsvUrl || CONFIG.sheetCsvUrl,
+  docUrl: stored.docUrl || CONFIG.docUrl
+};
+
+let sheetListings = [];
+let activeCategory = "All";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function parseCsv(text){
+  const rows=[]; let row=[], cell="", inQuotes=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(inQuotes){
+      if(ch==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else inQuotes=false; }
+      else cell+=ch;
+    } else if(ch==='"') inQuotes=true;
+    else if(ch===","){ row.push(cell); cell=""; }
+    else if(ch==="\n"||ch==="\r"){
+      if(ch==="\r"&&text[i+1]==="\n") i++;
+      row.push(cell); cell=""; rows.push(row); row=[];
+    } else cell+=ch;
+  }
+  if(cell!==""||row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(r=>r.some(c=>c.trim()!==""));
+}
+
+function sheetRowsToListings(text){
+  const rows=parseCsv(text);
+  if(rows.length<2) return [];
+  const headers=rows[0].map(h=>h.trim().toLowerCase());
+  const find=(...words)=>headers.findIndex(h=>words.some(w=>h.includes(w)));
+  const col={ name:find("your name","name"), area:find("area","city","town","location","where"),
+    country:find("country"), have:find("have","offering","giving"), want:find("want","looking","need","return"),
+    quantity:find("quantity","how much","amount"), category:find("category","type"),
+    contact:find("contact","phone","whatsapp","email"), photo:find("photo","picture","image") };
+  const get=(row,i)=> i>=0 ? (row[i]||"").trim() : "";
+  return rows.slice(1).map(row=>({
+    ownerName:get(row,col.name)||"Community member",
+    haveItem:get(row,col.have), category:get(row,col.category)||"Other",
+    quantity:get(row,col.quantity), wantItem:get(row,col.want)||"Open to offers",
+    area:get(row,col.area)||"Area not given", country:get(row,col.country),
+    photoUrl:/^https:\/\/[^/]*\.googleusercontent\.com\//.test(get(row,col.photo))?get(row,col.photo):""
+  })).filter(l=>l.haveItem).reverse();
+}
+
+function allCards(){
+  return [
+    ...sheetListings.map(l=>({...l,source:"sheet"})),
+    ...EXAMPLES.map(l=>({...l,source:"example"}))
+  ];
+}
+
+function renderLocations(){
+  const places=[...new Set(allCards().map(c=>c.country?c.area+", "+c.country:c.area))].sort();
+  const sel=$("location"); const current=sel.value;
+  sel.innerHTML="<option>All places</option>"+places.map(p=>"<option>"+esc(p)+"</option>").join("");
+  if(places.includes(current)) sel.value=current;
+}
+
+function render(){
+  const q=$("search").value.trim().toLowerCase();
+  const loc=$("location").value;
+  const visible=allCards().filter(c=>{
+    if(activeCategory!=="All"&&c.category!==activeCategory) return false;
+    const place=c.country?c.area+", "+c.country:c.area;
+    if(loc!=="All places"&&place!==loc) return false;
+    if(!q) return true;
+    const hay=(c.haveItem+" "+c.wantItem+" "+c.area+" "+c.country+" "+c.ownerName+" "+c.category).toLowerCase();
+    return q.split(/\s+/).every(w=>hay.includes(w));
+  });
+  $("count").textContent = sheetListings.length
+    ? sheetListings.length+" open trade"+(sheetListings.length===1?"":"s")
+    : "Starter examples below — connect your Google Sheet to go live";
+  $("empty").hidden = visible.length>0;
+  $("listings").innerHTML = visible.map(c=>`
+    <article class="card">
+      ${c.photoUrl?`<img class="photo" src="${esc(c.photoUrl)}" alt="Photo of ${esc(c.haveItem)}" loading="lazy">`:""}
+      <span class="badge">${esc(c.category)}</span>
+      ${c.source==="example"?'<span class="badge example">Starter example</span>':'<span class="badge">Via Google Form</span>'}
+      <h3 style="margin:.6rem 0 .2rem">${esc(c.haveItem)}</h3>
+      ${c.quantity?`<p class="meta" style="margin:0">${esc(c.quantity)}</p>`:""}
+      <p><span class="want">Wants:</span> ${esc(c.wantItem)}</p>
+      <p class="meta"><strong style="color:var(--ink)">${esc(c.ownerName)}</strong> · ${esc(c.area)}${c.country?", "+esc(c.country):""}</p>
+      ${c.source==="example"
+        ? `<a class="btn ghost" href="${config.formUrl?esc(config.formUrl):"#setup"}" ${config.formUrl?'target="_blank" rel="noreferrer"':""}>Post yours like this</a>`
+        : `<p class="meta">Contact stays private: ask the organizer to connect you, or post your own trade so they can find you.</p>`}
+    </article>`).join("");
+}
+
+function renderChips(){
+  $("chips").innerHTML=["All",...CATEGORIES].map(name=>
+    `<button type="button" class="chip" aria-pressed="${name===activeCategory}" data-cat="${esc(name)}">${esc(name)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{
+    activeCategory=btn.dataset.cat; renderChips(); render();
+  }));
+}
+
+async function loadSheet(){
+  if(!config.sheetCsvUrl){ renderLocations(); render(); return; }
+  try{
+    const res=await fetch(config.sheetCsvUrl);
+    if(!res.ok) throw new Error("status "+res.status);
+    sheetListings=sheetRowsToListings(await res.text());
+    $("sheetNotice").textContent="";
+  }catch(e){
+    $("sheetNotice").textContent="Could not load the Google Sheet just now. Check it is published to the web as CSV.";
+  }
+  renderLocations(); render();
+}
+
+function applyConfig(){
+  const post=$("postBtn");
+  if(config.formUrl){ post.href=config.formUrl; post.target="_blank"; post.rel="noreferrer"; }
+  else { post.href="#setup"; post.removeAttribute("target"); }
+  if(config.docUrl){ $("docLinkWrap").hidden=false; $("docLink").href=config.docUrl; }
+  $("formUrl").value=config.formUrl; $("sheetUrl").value=config.sheetCsvUrl; $("docUrl").value=config.docUrl;
+  $("setupStatus").textContent=config.sheetCsvUrl
+    ? "Sheet feed connected. Form posts appear on the board."
+    : "No Sheet connected yet. Starter examples show how posts look.";
+}
+
+$("setupForm").addEventListener("submit",(e)=>{
+  e.preventDefault();
+  config.formUrl=$("formUrl").value.trim();
+  config.sheetCsvUrl=$("sheetUrl").value.trim();
+  config.docUrl=$("docUrl").value.trim();
+  localStorage.setItem("barter-config",JSON.stringify(config));
+  applyConfig(); loadSheet();
+});
+$("search").addEventListener("input",render);
+$("location").addEventListener("change",render);
+
+applyConfig(); renderChips(); loadSheet();
+</script>
+</body>
+</html>
