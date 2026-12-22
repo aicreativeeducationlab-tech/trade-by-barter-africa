@@ -2,8 +2,6 @@
 
 Trade what you have for what you need, without money changing hands.
 
-We have the land, space, and resources to grow our own food and provide for ourselves. If you have a plate of good food and I have fresh fruit bowls to offer, we can trade directly and support each other as a community.
-
 ## How it works
 
 1. Select **Post an offer** and complete the short form, describing what you have, what you would like in return, and your town or area so that people nearby can find you.
