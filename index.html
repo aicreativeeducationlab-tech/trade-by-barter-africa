@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Trade by Barter — Your surplus is someone's supper</title>
-<meta name="description" content="A community barter board for Africa. Post what you have, say what you want, swap with neighbors. No money, no database: Google Forms + Sheets power the board." />
+<title>Trade by Barter. Trade what you have.</title>
+<meta name="description" content="Trade what you have for what you need. No money. People in Africa share food, goods and skills with people near them." />
 <style>
   :root{
     --bg:#edf2e2; --surface:#fffdf6; --alt:#e3ecd2; --ink:#1c2b1a; --dim:#5c6b57;
@@ -51,153 +51,143 @@
 <body>
 <main>
   <div class="weave" aria-hidden="true"></div>
-  <h1>Your surplus is someone&rsquo;s supper.</h1>
-  <p class="lede">We have the land, the space and the resources to grow our own food.
-  You have a plate of good food, I have fresh fruit bowls you will like. Let&rsquo;s trade.
-  No money, just neighbors feeding neighbors.</p>
+  <h1>Trade what you have.</h1>
+  <p class="lede">We have land. We have space. We can grow our own food.
+  You have a plate of good food. I have fresh fruit bowls. Let us trade.
+  No money. We help each other.</p>
   <div class="row">
     <a class="btn" id="postBtn" href="#setup">Post what you have</a>
-    <a class="btn ghost" href="#board">Browse trades</a>
-    <a class="btn ghost" href="#what-can-be-bartered">What can be bartered</a>
-    <a class="btn ghost" href="#barter-safely">Barter Safely</a>
+    <a class="btn ghost" href="#board">See what people have</a>
+    <a class="btn ghost" href="#what-can-be-bartered">What you can trade</a>
+    <a class="btn ghost" href="#barter-safely">Trade safely</a>
     <span class="meta" id="count" role="status"></span>
   </div>
 
   <section class="steps" aria-label="How it works">
-    <div class="card"><strong>1. Grow or cook a little extra</strong>
-      <p class="meta">Fruit from your tree, greens from your garden, one more plate than your family needs.</p></div>
-    <div class="card"><strong>2. Post have and want</strong>
-      <p class="meta">Fill the community Google Form: what you have, what you want back, and your area.</p></div>
-    <div class="card"><strong>3. Swap in person</strong>
-      <p class="meta">Agree the trade, meet somewhere public, exchange, and both go home fed.</p></div>
+    <div class="card"><strong>1. Make or grow a little extra</strong>
+      <p class="meta">Fruit from your tree. Food from your farm. One extra plate of food.</p></div>
+    <div class="card"><strong>2. Tell people what you have</strong>
+      <p class="meta">Tap Post what you have. Write what you have. Write what you want. Write your area.</p></div>
+    <div class="card"><strong>3. Meet and trade</strong>
+      <p class="meta">Agree first. Meet in a public place. Trade. Both of you go home happy.</p></div>
   </section>
 
 
-  <section id="what-can-be-bartered" aria-label="What can be bartered">
-    <h2>What can be bartered</h2>
-    <p class="lede">Not only food. If you have something useful, or a skill to offer, you can trade it.</p>
+  <section id="what-can-be-bartered" aria-label="What you can trade">
+    <h2>What you can trade</h2>
+    <p class="lede">Not only food. You can trade things. You can also trade your skill and your help.</p>
     <div class="steps">
-      <div class="card"><strong>Food and farm</strong>
-        <p class="meta">Cooked food, fruit and vegetables, grains and staples, seeds and seedlings,
-        eggs, livestock and poultry, and fish.</p></div>
-      <div class="card"><strong>Goods for home and family</strong>
-        <p class="meta">Clothes and shoes, household goods, furniture, tools and farm tools,
-        books and school things, electronics, crafts, homemade soap, firewood and charcoal.</p></div>
+      <div class="card"><strong>Food and farm food</strong>
+        <p class="meta">Cooked food. Fruit and vegetables. Rice, beans and maize. Seeds and small plants. Eggs. Chickens and goats. Fish.</p></div>
+      <div class="card"><strong>Things for home and family</strong>
+        <p class="meta">Clothes and shoes. Things for the home. Chairs and tables. Tools and farm tools. Books and school things. Phones and radios. Hand-made things. Home-made soap. Firewood and charcoal.</p></div>
       <div class="card"><strong>Skills and help</strong>
-        <p class="meta">Hair and beauty, tailoring, repairs, transport, tutoring, and farming,
-        cleaning or building help.</p></div>
+        <p class="meta">Hair work. Sewing clothes. Fixing things. Rides. Teaching. Farm work. Cleaning. Building work.</p></div>
     </div>
     <div class="card" style="margin-top:1rem">
       <strong>Not allowed</strong>
-      <p class="meta">No illegal items, stolen goods, weapons, drugs, expired food, or prescription
-      medicine. If it is not safe or not legal, do not post it.</p>
+      <p class="meta">No stolen things. No guns or knives for harm. No drugs. No old food that can make people sick. No medicine from a doctor. If it is not safe, do not post it. If the law says no, do not post it.</p>
     </div>
   </section>
 
-  <section id="barter-safely" class="safety" aria-label="Barter safely advisory">
-    <h2>Barter Safely</h2>
-    <p><strong>Please read this before you meet anyone.</strong></p>
+  <section id="barter-safely" class="safety" aria-label="Trade safely">
+    <h2>Trade safely</h2>
+    <p><strong>Please read this first. Read it before you meet anyone.</strong></p>
     <ul>
-        <li>Barter in the daytime only. Never barter late at night or before sunrise.</li>
-        <li>Meet in a busy public place where people can see you, near a market, a police post, a school gate, a place of worship, or a known community spot.</li>
-        <li>Best not to barter alone. Bring a friend or family member, especially the first time.</li>
-        <li>Tell someone you trust where you are going, who you are meeting, and when you should be back. Share your live location if you can.</li>
-        <li>Do not give your home address. Do not invite a stranger to your home, and do not go to their home.</li>
-        <li>Keep your phone charged. Keep your money, bank details, and passwords private. Do not carry large cash for a barter.</li>
-        <li>Look at the food or goods before you trade. Check freshness, smell, and quantity together.</li>
-        <li>Wash fruit and vegetables well. Cook food properly and eat cooked food while it is fresh. If it looks or smells bad, do not eat it.</li>
-        <li>Agree the trade before you meet. If the person changes the place, the time, or the deal at the last minute, be careful.</li>
-        <li>Trust your feelings. If something feels wrong, walk away. No trade is worth your safety.</li>
-        <li>Women, young people, and elders: take extra care. Bring someone, stay in public, and finish before dark.</li>
-        <li>Report bad actors to the organizer and to local authorities if needed, so they can be removed and others stay safe.</li>
+        <li>Trade in the day only. Do not trade late at night. Do not trade before the sun comes up.</li>
+        <li>Meet in a busy public place. People must see you. Good places: near a market, a police post, a school gate, a church or mosque, or a place many people know.</li>
+        <li>Do not trade alone if you can help it. Bring a friend or family member. This is very important the first time.</li>
+        <li>Tell a person you trust where you are going. Tell them who you will meet. Tell them when you will come back.</li>
+        <li>Do not give your home address. Do not ask a stranger to come to your home. Do not go to their home.</li>
+        <li>Charge your phone before you go. Keep your money safe. Do not share bank details. Do not share passwords. Do not carry a lot of cash.</li>
+        <li>Look at the food or things before you trade. Check if the food is fresh. Smell it. Count it together.</li>
+        <li>Wash fruit and vegetables well. Cook food well. Eat cooked food when it is fresh. If it looks bad or smells bad, do not eat it.</li>
+        <li>Agree on the trade before you meet. Be careful if the person changes the place or time at the last minute.</li>
+        <li>Trust your feelings. If something feels wrong, walk away. Your safety comes first.</li>
+        <li>Women, young people and old people: take extra care. Bring a person with you. Stay where people can see you. Finish before dark.</li>
+        <li>Tell the person who runs this page about bad people. Tell the police if you need to. This keeps other people safe.</li>
     </ul>
   </section>
 
-  <section id="board" aria-label="Swap board">
-    <h2>Available to trade</h2>
+  <section id="board" aria-label="See what people have">
+    <h2>See what people have</h2>
     <div class="filters">
-      <div><label for="search">Search</label>
-        <input id="search" type="search" placeholder="Search mango, eggs, clothes, tailoring, tools…" /></div>
-      <div><label for="location">Location</label>
+      <div><label for="search">Search your area</label>
+        <input id="search" type="search" placeholder="Type your area, or mango, eggs, clothes…" /></div>
+      <div><label for="location">Choose your area</label>
         <select id="location"><option>All places</option></select></div>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Category"></div>
+    <div class="chips" id="chips" role="group" aria-label="Choose the kind of thing"></div>
     <p class="notice" id="sheetNotice" role="status"></p>
     <div class="grid" id="listings"></div>
-    <p class="meta" id="empty" hidden>Nothing here yet for that search. Be the first in your area and post a trade.</p>
+    <p class="meta" id="empty" hidden>We found nothing. Try another word. Or be the first person in your area. Post what you have.</p>
   </section>
 
   <section aria-label="Community">
-    <h2>Building a self-sufficient community</h2>
-    <p class="lede">Africa has the land, the space and the resources to feed itself. Barter works
-    when people actually have things to trade, so this board is for growers, cooks, traders and
-    helpers. If it has value, it can trade.</p>
+    <h2>We can feed ourselves</h2>
+    <p class="lede">Africa has land. Africa has space. We can grow our own food.
+    Trade works when people have things to trade. Farmers, cooks and helpers are all welcome here.</p>
     <div class="card">
-      <strong>Trade safely</strong>
+      <strong>Stay safe when you trade</strong>
       <ul>
-        <li>Meet in a public place, in daylight, and bring a friend if you can.</li>
-        <li>Check the food together before you swap. Fresh in, fresh out.</li>
-        <li>Agree quantities before you meet.</li>
-        <li>Only share your phone number with people you are really trading with.</li>
+        <li>Meet in a public place in the day. Bring a friend if you can.</li>
+        <li>Look at the food together before you trade.</li>
+        <li>Agree how much you will trade before you meet.</li>
+        <li>Give your phone number only to a person you will really trade with.</li>
       </ul>
-      <p id="docLinkWrap" hidden><a class="btn ghost" id="docLink" target="_blank" rel="noreferrer">Read the community guide</a></p>
+      <p id="docLinkWrap" hidden><a class="btn ghost" id="docLink" target="_blank" rel="noreferrer">Read our rules</a></p>
     </div>
   </section>
 
-  <section id="setup" aria-label="Community setup">
-    <h2>Organizer setup: Google Form + Sheet, no database</h2>
+  <section id="setup" aria-label="For the person who runs this page">
+    <h2>For the person who runs this page</h2>
+    <p class="lede">This part is only for the person who runs this page. Other people do not need it.</p>
     <ol>
-      <li>Make a free <strong>Google Form</strong> with these questions: your name, area/town, country,
-        what you have, category, quantity, what you want in return, contact method, photo link (optional).</li>
-      <li>Link the form to a <strong>Google Sheet</strong> (Responses tab). In the Sheet: File &rarr; Share &rarr;
-        Publish to web &rarr; choose CSV &rarr; copy that link.</li>
-      <li>Paste both links below and save. Anyone can then post through the form, and every post
-        appears on this board, searchable by location, category and keyword.</li>
-      <li>Optional: a <strong>Google Doc</strong> for community rules. Paste its link too.</li>
+      <li>People tap <strong>Post what you have</strong>. They fill a short form. The form asks: your name, your area, your country, what you have, what kind of thing it is, how much you have, what you want, and how to reach you.</li>
+      <li>The answers go to a list. This page reads the list and shows what people have.</li>
+      <li>Put the form link and the list link below. Then tap Save.</li>
     </ol>
-    <p class="meta">Contact details from the form are never shown on the public board. They stay in
-    your Sheet, so you as organizer connect the two traders.</p>
+    <p class="meta">Phone numbers are not shown on this page. They stay private. The person who runs this page helps the two people meet.</p>
     <form class="setup card" id="setupForm">
-      <div><label for="formUrl">Google Form link (post yours)</label>
-        <input id="formUrl" placeholder="https://docs.google.com/forms/… or https://forms.gle/…" /></div>
-      <div><label for="sheetUrl">Published Google Sheet CSV link (the board feed)</label>
-        <input id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/…/pub?output=csv" /></div>
-      <div><label for="docUrl">Google Doc link (community rules, optional)</label>
-        <input id="docUrl" placeholder="https://docs.google.com/document/d/…" /></div>
+      <div><label for="formUrl">Link for Post what you have</label>
+        <input id="formUrl" placeholder="Paste the form link here" /></div>
+      <div><label for="sheetUrl">Link for the list of what people have</label>
+        <input id="sheetUrl" placeholder="Paste the list link here" /></div>
+      <div><label for="docUrl">Link for our rules, if you have one</label>
+        <input id="docUrl" placeholder="Paste the rules link here" /></div>
       <div class="row" style="margin-top:0">
-        <button class="btn" type="submit">Save links and go live</button>
+        <button class="btn" type="submit">Save</button>
         <span class="meta" id="setupStatus" role="status"></span>
       </div>
-      <p class="meta">Saved in this browser. To make the links permanent for every visitor, paste them
-      into the CONFIG lines at the top of this file&rsquo;s script before uploading to GitHub.</p>
+      <p class="meta">This saves on this phone or computer only.</p>
     </form>
   </section>
 
-  <footer>Grown by us, traded by us, eaten by us. Every swap is a small step toward feeding ourselves from our own land.</footer>
+  <footer>Grown by us. Traded by us. Eaten by us.</footer>
 </main>
 
 <script>
 "use strict";
-/* ===== Organizer: paste your links here to make them permanent for everyone ===== */
+/* Links for the person who runs this page */
 const CONFIG = {
   formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSezDZfe8QLw_sAjeT4GQPWLIcYdKS6X8fivmqK75imT68wRGQ/viewform",
-  sheetCsvUrl: "",// Paste CSV from publishing ONLY the Public tab. Private sheet: [private listings sheet, link kept with organizer]
-  docUrl: ""      // Optional Google Doc with community rules
+  sheetCsvUrl: "",
+  docUrl: ""
 };
 /* =============================================================================== */
 
 const CATEGORIES = ["Cooked food", "Fruit & vegetables", "Grains & staples", "Seeds & seedlings", "Eggs", "Livestock & poultry", "Fish", "Clothes & shoes", "Household goods", "Furniture", "Tools & farm tools", "Books & school", "Electronics", "Hair & beauty", "Tailoring", "Repairs", "Transport", "Tutoring", "Farming, cleaning & building help", "Crafts & homemade soap", "Firewood & charcoal", "Other"];
 
-/* Clearly labeled starter examples so people see how a post looks. */
+/* Examples only. Not real people. */
 const EXAMPLES = [
   {ownerName:"Example: Amina",haveItem:"Fresh fruit bowls, mango, pineapple and orange",category:"Fruit & vegetables",
    quantity:"6 bowls",wantItem:"A plate of good cooked food, jollof or stew",area:"Ikeja, Lagos",country:"Nigeria",contact:"",photoUrl:""},
-  {ownerName:"Example: Kwame",haveItem:"Garden eggs and okra from my backyard farm",category:"Fruit & vegetables",
+  {ownerName:"Example: Kwame",haveItem:"Garden eggs and okra from my small farm",category:"Fruit & vegetables",
    quantity:"One basket",wantItem:"Rice, beans or cooking oil",area:"Kumasi",country:"Ghana",contact:"",photoUrl:""},
   {ownerName:"Example: Wanjiru",haveItem:"Home-cooked chapati and bean stew",category:"Cooked food",
-   quantity:"Serves 4",wantItem:"Fresh fruit or leafy greens, sukuma wiki",area:"Nairobi",country:"Kenya",contact:"",photoUrl:""},
-  {ownerName:"Example: Thandiwe",haveItem:"Tomato and pepper seedlings, ready to plant",category:"Seeds & seedlings",
-   quantity:"20 seedlings",wantItem:"Help clearing a small garden bed, or maize meal",area:"Soweto, Johannesburg",country:"South Africa",contact:"",photoUrl:""}
+   quantity:"Serves 4",wantItem:"Fresh fruit or green vegetables",area:"Nairobi",country:"Kenya",contact:"",photoUrl:""},
+  {ownerName:"Example: Thandiwe",haveItem:"Small tomato and pepper plants, ready to plant",category:"Seeds & seedlings",
+   quantity:"20 small plants",wantItem:"Help to clear my small garden, or maize flour",area:"Soweto, Johannesburg",country:"South Africa",contact:"",photoUrl:""}
 ];
 
 const stored = JSON.parse(localStorage.getItem("barter-config") || "{}");
@@ -210,6 +200,8 @@ const config = {
 let sheetListings = [];
 let activeCategory = "All";
 
+const LABELS={"All":"All things","Grains & staples":"Rice, beans and maize","Seeds & seedlings":"Seeds and small plants","Livestock & poultry":"Chickens and goats","Household goods":"Things for the home","Furniture":"Chairs and tables","Electronics":"Phones and radios","Tutoring":"Teaching","Crafts & homemade soap":"Hand-made things and soap"};
+const plain=(n)=>LABELS[n]||n.replace(/ & /g," and ");
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -243,10 +235,10 @@ function sheetRowsToListings(text){
     contact:find("contact","phone","whatsapp","email"), photo:find("photo","picture","image") };
   const get=(row,i)=> i>=0 ? (row[i]||"").trim() : "";
   return rows.slice(1).map(row=>({
-    ownerName:get(row,col.name)||"Community member",
+    ownerName:get(row,col.name)||"A person near you",
     haveItem:get(row,col.have), category:get(row,col.category)||"Other",
-    quantity:get(row,col.quantity), wantItem:get(row,col.want)||"Open to offers",
-    area:get(row,col.area)||"Area not given", country:get(row,col.country),
+    quantity:get(row,col.quantity), wantItem:get(row,col.want)||"Tell me what you have",
+    area:get(row,col.area)||"Area not written", country:get(row,col.country),
     photoUrl:/^https:\/\/[^/]*\.googleusercontent\.com\//.test(get(row,col.photo))?get(row,col.photo):""
   })).filter(l=>l.haveItem).reverse();
 }
@@ -277,27 +269,27 @@ function render(){
     return q.split(/\s+/).every(w=>hay.includes(w));
   });
   $("count").textContent = sheetListings.length
-    ? sheetListings.length+" open trade"+(sheetListings.length===1?"":"s")
-    : "Starter examples below — connect your Google Sheet to go live";
+    ? sheetListings.length+(sheetListings.length===1?" thing to trade":" things to trade")
+    : "These are examples. They show you how it works.";
   $("empty").hidden = visible.length>0;
   $("listings").innerHTML = visible.map(c=>`
     <article class="card">
       ${c.photoUrl?`<img class="photo" src="${esc(c.photoUrl)}" alt="Photo of ${esc(c.haveItem)}" loading="lazy">`:""}
-      <span class="badge">${esc(c.category)}</span>
-      ${c.source==="example"?'<span class="badge example">Starter example</span>':'<span class="badge">Via Google Form</span>'}
+      <span class="badge">${esc(plain(c.category))}</span>
+      ${c.source==="example"?'<span class="badge example">Example only</span>':'<span class="badge">From a real person</span>'}
       <h3 style="margin:.6rem 0 .2rem">${esc(c.haveItem)}</h3>
       ${c.quantity?`<p class="meta" style="margin:0">${esc(c.quantity)}</p>`:""}
-      <p><span class="want">Wants:</span> ${esc(c.wantItem)}</p>
+      <p><span class="want">This person wants:</span> ${esc(c.wantItem)}</p>
       <p class="meta"><strong style="color:var(--ink)">${esc(c.ownerName)}</strong> · ${esc(c.area)}${c.country?", "+esc(c.country):""}</p>
       ${c.source==="example"
-        ? `<a class="btn ghost" href="${config.formUrl?esc(config.formUrl):"#setup"}" ${config.formUrl?'target="_blank" rel="noreferrer"':""}>Post yours like this</a>`
-        : `<p class="meta">Contact stays private: ask the organizer to connect you, or post your own trade so they can find you.</p>`}
+        ? `<a class="btn ghost" href="${config.formUrl?esc(config.formUrl):"#setup"}" ${config.formUrl?'target="_blank" rel="noreferrer"':""}>Post what you have</a>`
+        : `<p class="meta">Want this? Post what you have. We will help you meet this person. Phone numbers stay private.</p>`}
     </article>`).join("");
 }
 
 function renderChips(){
   $("chips").innerHTML=["All",...CATEGORIES].map(name=>
-    `<button type="button" class="chip" aria-pressed="${name===activeCategory}" data-cat="${esc(name)}">${esc(name)}</button>`).join("");
+    `<button type="button" class="chip" aria-pressed="${name===activeCategory}" data-cat="${esc(name)}">${esc(plain(name))}</button>`).join("");
   document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{
     activeCategory=btn.dataset.cat; renderChips(); render();
   }));
@@ -311,7 +303,7 @@ async function loadSheet(){
     sheetListings=sheetRowsToListings(await res.text());
     $("sheetNotice").textContent="";
   }catch(e){
-    $("sheetNotice").textContent="Could not load the Google Sheet just now. Check it is published to the web as CSV.";
+    $("sheetNotice").textContent="We cannot show new posts right now. Please try again later.";
   }
   renderLocations(); render();
 }
@@ -323,8 +315,8 @@ function applyConfig(){
   if(config.docUrl){ $("docLinkWrap").hidden=false; $("docLink").href=config.docUrl; }
   $("formUrl").value=config.formUrl; $("sheetUrl").value=config.sheetCsvUrl; $("docUrl").value=config.docUrl;
   $("setupStatus").textContent=config.sheetCsvUrl
-    ? "Sheet feed connected. Form posts appear on the board."
-    : "No Sheet connected yet. Starter examples show how posts look.";
+    ? "Good. New posts will show on this page."
+    : "Examples show you how posts look.";
 }
 
 $("setupForm").addEventListener("submit",(e)=>{
